@@ -52,6 +52,8 @@ Inspired by [TeslaMate](https://github.com/adriankumpf/teslamate).
 
 **Ola S1 Pro Gen 1 only.** Other Ola models (Gen 2, S1 X, S1 Air) have different CAN bus layouts and are not currently supported. The CAN signal definitions have been verified against MoveOS 3.x/4.x firmware.
 
+The **Controls** command catalog includes the inspected HMI enums for Gen 1 MoveOS 4/5, Gen 2 MoveOS 5, and Gen 3 MoveOS 5. Telemetry decoding remains Gen 1-specific.
+
 ## Architecture
 
 ```
@@ -82,7 +84,7 @@ SQLite (olamate.db)               │
 | **Battery Health** | SOH trend, 14-cell voltage bars, cell spread, temp heatmap |
 | **Live** | Real-time 1s polling — all cells, pack gauges, all temps |
 | **Diagnostics** | UDS reads (ReadDID by name or hex), fault codes (DTC), vehicle info — SW/AOSP versions, operation mode, OTA status, ECOS/Dyno flags, certs |
-| **Controls** | 68 CommandFromHMI commands in 9 categories — lock/unlock, lights, indicators, smart lights, drive modes, regen, safety features, alarm |
+| **Controls** | All actionable, non-blocked HMI commands for the connected firmware profile. |
 
 ### Overview
 
@@ -123,7 +125,7 @@ SQLite (olamate.db)               │
 - **Vehicle:** odometer, range per mode (normal/sport/hyper), side stand, indicators
 - **Safety:** regen availability, hill hold, fall detection, tow/theft detection
 - **UDS diagnostics:** read any DID from BMS/VCU/MCU (VIN, feature flags, torque maps, BMS config), read DTCs
-- **Commands:** 68 CommandFromHMI commands (lock/unlock, lights, indicators, drive modes, regen, safety features)
+- **Commands:** Generation-specific CommandFromHMI controls sourced from decompiled HMI server enums
 
 ## Quick Start
 
@@ -157,17 +159,17 @@ cd dashboard && npm install && cd ..
 ### Run
 
 ```bash
-# Terminal 1 — Collector (connects to scooter, writes to SQLite)
+# Optional — start collector manually. Connecting in Controls starts it if telemetry is not already arriving.
 make collector SCOOTER_IP=<scooter-ip>
 
-# Terminal 2 — API
+# Terminal 1 — API
 make api
 
-# Terminal 3 — Dashboard
+# Terminal 2 — Dashboard
 make dashboard
 ```
 
-Open `http://localhost:5173`
+Open `http://localhost:5173`. Enter the scooter IP in Controls to connect; the app detects its HMI profile and starts telemetry collection when one is not already sending data. The IP is saved in that browser and reconnected on the next visit.
 
 ### Demo mode (no scooter needed)
 
@@ -203,7 +205,8 @@ olamate/
     database.py       — SQLite schema (telemetry, sessions, snapshots)
     main.py           — gRPC streaming client, session detection
     uds.py            — UDS (ISO 14229) protocol: ECU CAN IDs, DID catalog, frame building, response parsing
-    commands.py       — CommandFromHMI enum (99 values), 68 dashboard commands, blocked list
+    commands.py       — generation-aware HMI command catalog and blocked list
+    hmi_command_enums.json — HMI server enums by inspected firmware profile
     tests/            — decoder unit tests
   api/
     main.py           — FastAPI endpoints (telemetry, diagnostics, controls)
@@ -228,7 +231,7 @@ olamate/
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SCOOTER_IP` | *(required)* | Scooter's IP on local network |
+| `SCOOTER_IP` | *(optional)* | Scooter IP for CLI collector startup; the Controls page can configure it in the browser |
 | `GRPC_PORT` | `50005` | gRPC port on the scooter |
 | `DB_PATH` | `./olamate.db` | SQLite database path |
 
@@ -251,7 +254,7 @@ The battery pack is 14S NMC with individual cell voltages on CAN IDs 0x1A5–0x1
 
 - The **collector** is read-only — it never writes CAN frames or sends commands to the scooter
 - The **Diagnostics** page performs read-only UDS operations (ReadDataByIdentifier, ReadDTCInformation). No security access or write operations. Programming session (0x02) is blocked
-- The **Controls** page sends commands via the same CAN channel the head unit itself uses (0x6BC). Dangerous commands (reboot, OTA, profile delete) are blocked — 8 blocked, 68 allowed
+- The **Controls** page sends commands via the same CAN channel the head unit itself uses (0x6BC). Reboot, OTA, profile deletion, brake-fault injection, calibration, and side-stand interlock disabling are blocked; only commands present in the detected HMI enum are shown
 - The gRPC service is a factory diagnostic tool shipped by Ola Electric in the stock firmware
 - No personal data (VIN, Wi-Fi credentials) is stored or exposed
 
