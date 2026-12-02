@@ -1,12 +1,12 @@
 import type {
   BatteryHealth,
   CellReport,
-  CommandCategory,
   CommandResult,
   DIDEntry,
   DTCResult,
   ECUInfo,
   ScooterConnection,
+  ScooterCommandCatalog,
   ScooterInfo,
   Session,
   SessionDetail,
@@ -96,8 +96,9 @@ export const api = {
   stats: () => get<Stats>("/api/stats"),
 
   scooterConnection: () => get<ScooterConnection>("/api/scooter/connection"),
+  configureScooter: (ip: string) => post<ScooterConnection>("/api/scooter/connect", { ip }),
   scooterInfo: () => get<ScooterInfo>("/api/scooter/info"),
-  scooterCommands: () => get<CommandCategory[]>("/api/scooter/commands"),
+  scooterCommands: () => get<ScooterCommandCatalog>("/api/scooter/commands"),
   sendCommand: (command: string, repeat?: number, interval_ms?: number) =>
     post<CommandResult>("/api/scooter/command", { command, repeat, interval_ms }),
 

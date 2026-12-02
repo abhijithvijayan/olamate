@@ -1,3 +1,5 @@
+import asyncio
+import ipaddress
 import time
 from typing import Any, Literal
 
@@ -13,6 +15,7 @@ from metrics import (
     parse_snapshot,
 )
 import scooter
+import collector_runner
 
 app = FastAPI(title="OlaMate API", version="0.1.0")
 
@@ -144,6 +147,22 @@ async def scooter_connection() -> dict[str, Any]:
     return await scooter.check_connection()
 
 
+@app.post("/api/scooter/connect")
+async def configure_scooter(body: dict[str, Any]) -> dict[str, Any]:
+    ip = body.get("ip")
+    if not isinstance(ip, str) or not ip.strip():
+        raise HTTPException(status_code=400, detail="Enter the scooter's IP address")
+    try:
+        normalized_ip = str(ipaddress.IPv4Address(ip.strip()))
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Enter a valid IPv4 address")
+    scooter.configure_scooter_ip(normalized_ip)
+    connection = await scooter.check_connection()
+    if connection.get("connected"):
+        await asyncio.to_thread(collector_runner.start, normalized_ip)
+    return connection
+
+
 @app.get("/api/scooter/info")
 async def scooter_info() -> dict[str, Any]:
     conn = await scooter.check_connection()
@@ -153,8 +172,8 @@ async def scooter_info() -> dict[str, Any]:
 
 
 @app.get("/api/scooter/commands")
-async def scooter_commands() -> list[dict[str, Any]]:
-    return scooter.get_command_list()
+async def scooter_commands() -> dict[str, Any]:
+    return await scooter.get_command_catalog()
 
 
 @app.post("/api/scooter/command")
@@ -243,3 +262,8 @@ async def stats() -> dict[str, Any]:
         "last_seen": bounds["last_seen"] if bounds else None,
         "telemetry_rows": bounds["rows_count"] if bounds else 0,
     }
+
+
+@app.on_event("shutdown")
+def stop_managed_collector() -> None:
+    collector_runner.stop()

@@ -24,7 +24,10 @@ function CommandButton({
 }) {
   return (
     <button
-      onClick={() => onSend(cmd.id)}
+      onClick={() => {
+        if (cmd.confirm && !window.confirm(`Send ${cmd.name} to the scooter?`)) return;
+        onSend(cmd.id);
+      }}
       disabled={disabled || cmd.blocked}
       className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
         cmd.blocked
@@ -51,17 +54,21 @@ export function Controls() {
   const [sending, setSending] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<CommandResult | null>(null);
   const [lastError, setLastError] = useState<string | null>(null);
+  const [ip, setIp] = useState(() => localStorage.getItem("olamate.scooterIp") ?? "");
+  const [connecting, setConnecting] = useState(false);
+  const [connectError, setConnectError] = useState<string | null>(null);
 
   const load = async () => {
     setLoading(true);
     setError(null);
     try {
-      const [c, cmds] = await Promise.all([
+      const [c, catalog] = await Promise.all([
         api.scooterConnection(),
         api.scooterCommands(),
       ]);
       setConn(c);
-      setCategories(cmds);
+      setCategories(catalog.commands);
+      if (!ip && c.address) setIp(c.address.replace(/:\d+$/, ""));
     } catch (e) {
       setError(e instanceof Error ? e : new Error(String(e)));
     } finally {
@@ -69,7 +76,52 @@ export function Controls() {
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    const savedIp = localStorage.getItem("olamate.scooterIp");
+    if (!savedIp) {
+      void load();
+      return;
+    }
+
+    let cancelled = false;
+    setIp(savedIp);
+    setConnecting(true);
+    void (async () => {
+      try {
+        const c = await api.configureScooter(savedIp);
+        if (cancelled) return;
+        setConn(c);
+        if (!c.connected) setConnectError(c.error ?? "Could not connect to scooter");
+        const catalog = await api.scooterCommands();
+        if (!cancelled) setCategories(catalog.commands);
+      } catch (e) {
+        if (!cancelled) setConnectError(e instanceof Error ? e.message : String(e));
+      } finally {
+        if (!cancelled) {
+          setConnecting(false);
+          setLoading(false);
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const handleConnect = async () => {
+    setConnecting(true);
+    setConnectError(null);
+    try {
+      localStorage.setItem("olamate.scooterIp", ip.trim());
+      const c = await api.configureScooter(ip.trim());
+      setConn(c);
+      const catalog = await api.scooterCommands();
+      setCategories(catalog.commands);
+      if (!c.connected) setConnectError(c.error ?? "Could not connect to scooter");
+    } catch (e) {
+      setConnectError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setConnecting(false);
+    }
+  };
 
   const handleSend = async (commandId: string) => {
     setSending(commandId);
@@ -98,16 +150,48 @@ export function Controls() {
     <>
       <PageHeader
         title="Controls"
-        subtitle="Send CommandFromHMI commands via CAN 0x6BC"
+        subtitle="Commands are loaded from the connected scooter HMI profile"
         action={conn ? <ConnectionBadge conn={conn} /> : undefined}
       />
 
+      <Card title="Scooter connection">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+          <label className="flex-1 text-sm text-ink2">
+            Scooter IP address
+            <input
+              aria-label="Scooter IP address"
+              value={ip}
+              onChange={(event) => setIp(event.target.value)}
+              onKeyDown={(event) => { if (event.key === "Enter") void handleConnect(); }}
+              placeholder="e.g. 10.1.1.105"
+              className="mt-1 block w-full rounded-lg border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink3"
+            />
+          </label>
+          <button
+            onClick={() => void handleConnect()}
+            disabled={connecting || !ip.trim()}
+            className="rounded-lg border border-line bg-raised px-4 py-2 text-sm text-ink disabled:cursor-wait disabled:opacity-50"
+          >{connecting ? "Connecting…" : "Connect"}</button>
+        </div>
+        {connectError && <p className="mt-3 text-sm text-soc-low">{connectError}</p>}
+        {conn?.connected && (
+          <p className="mt-3 text-sm text-ink2">
+            {conn.hmi_profile_label ?? `Generation ${conn.generation ?? "unknown"}`}
+            {conn.sw_version ? ` · SW ${conn.sw_version}` : ""}
+          </p>
+        )}
+      </Card>
+
       {disconnected && (
         <div className="mb-4 rounded-card border border-soc-low/40 bg-surface px-5 py-4">
-          <p className="text-sm font-medium text-ink">Scooter not reachable</p>
-          <p className="mt-1 text-sm text-ink2">
-            Commands require a live connection. Set <code className="rounded bg-raised px-1.5 py-0.5 text-xs">SCOOTER_IP</code> and ensure the scooter is on the same network.
-          </p>
+          <p className="text-sm font-medium text-ink">Scooter not connected</p>
+          <p className="mt-1 text-sm text-ink2">Enter its IP address above. It must be reachable on this network.</p>
+        </div>
+      )}
+
+      {conn?.connected && categories.length === 0 && (
+        <div className="rounded-card border border-soc-low/40 bg-surface px-5 py-4 text-sm text-ink2">
+          This HMI software version has no verified command profile. Controls are hidden to avoid sending commands from a different generation.
         </div>
       )}
 

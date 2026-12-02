@@ -4,12 +4,15 @@ Vehicle command definitions for the Ola S1 Pro Gen 1.
 CommandFromHMI enum extracted from HVDP's MasterCommander. Each command is
 a single byte written to CAN ID 0x6BC byte 0 via `cansend vcan0 6BC#XX00...`.
 
-This module is data-only — no I/O.
+The HMI enum tables are loaded from the adjacent JSON source artifact.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
+import re
+from pathlib import Path
 
 COMMAND_CAN_ID = 0x6BC
 CAN_INTERFACE = "vcan0"
@@ -18,120 +21,64 @@ CAN_INTERFACE = "vcan0"
 # CommandFromHMI enum — ordinal IS the byte on CAN 0x6BC byte 0
 # ---------------------------------------------------------------------------
 
-COMMAND_FROM_HMI: dict[str, int] = {
-    "No_Command": 0x00,
-    "Lock_with_Steering": 0x01,
-    "Lock_without_Steering": 0x02,
-    "Seat_Unlock_Cmd": 0x03,
-    "Reverse_mode_activated": 0x04,
-    "Headlight_Turn_ON_Request": 0x05,
-    "ECO_Mode_Rejected_by_User": 0x06,
-    "ECO_Mode_Accepted_by_User": 0x07,
-    "Vehicle_Shutdown_is_Rejected_by_User": 0x08,
-    "ALARM_Turn_Off_Request": 0x09,
-    "Headlight_Turn_OFF_Request": 0x0A,
-    "Accepted_Get_Home_Request": 0x0B,
-    "Rejected_Get_Home_Request": 0x0C,
-    "Stop_Charge": 0x0D,
-    "Scooter_Reboot": 0x0E,
-    "OTA_Installation_Started": 0x0F,
-    "OTA_Installation_in_Progress": 0x10,
-    "OTA_Installation_Complete": 0x11,
-    "MCU_Reboot": 0x12,
-    "HU_Reboot": 0x13,
-    "Passcode_ACK": 0x14,
-    "TripoMeter_Reset_Successfull": 0x15,
-    "CTA_LOCK": 0x16,
-    "CTA_UNLOCK": 0x17,
-    "CTA_IGNORE": 0x18,
-    "PASSCODE_AUTH": 0x19,
-    "High_Beam_ON": 0x1A,
-    "High_Beam_OFF": 0x1B,
-    "Low_Beam_ON": 0x1C,
-    "Low_Beam_OFF": 0x1D,
-    "Rear_Light_ON": 0x1E,
-    "Rear_Light_OFF": 0x1F,
-    "Left_Indicator_ON": 0x20,
-    "Left_Indicator_OFF": 0x21,
-    "Right_Indicator_ON": 0x22,
-    "Right_Indicator_OFF": 0x23,
-    "Front_DRL_ON": 0x24,
-    "Front_DRL_OFF": 0x25,
-    "AUTO_HEADLIGHT_SUNRISE_EN": 0x26,
-    "Auto_HEAD_LIGHT_SUNSET_EN": 0x27,
-    "Auto_Head_Light_Reserved": 0x28,
-    "Regen_Type_Default_SELECTED": 0x29,
-    "Regen_Type_City_Ride_En_Selected": 0x2A,
-    "Regen_Type_Highway_Glide_En_Selected": 0x2B,
-    "Smart_Head_Light_Default_Selected": 0x2C,
-    "Smart_Head_Light_Low_Beam_En_Selected": 0x2D,
-    "Smart_Head_Light_High_Beam_En_Selected": 0x2E,
-    "Smart_Head_Light_Smart_Light_En_Selected": 0x2F,
-    "Boost_Mode_Enable_Selected": 0x30,
-    "Boost_Mode_Disable_Selected": 0x31,
-    "Accident_Detection_Enable_Selected": 0x32,
-    "Accident_Detection_Disable_Selected": 0x33,
-    "Tow_Tamper_Detection_Enable_Selected": 0x34,
-    "Tow_Tamper_Detection_Disable_Selected": 0x35,
-    "Proximity_Lock_Unlock_Enable_Selected": 0x36,
-    "Proximity_Lock_Unlock_Disable_Selected": 0x37,
-    "Smart_DRL_Light_Enable_Selected": 0x38,
-    "Smart_DRL_Light_Disable_Selected": 0x39,
-    "Auto_Head_Light_Handling_Enable_Selected": 0x3A,
-    "Auto_Head_Light_Handling_Disable_Selected": 0x3B,
-    "Hazard_Light_Feature_Enable_Selected": 0x3C,
-    "Hazard_Light_Feature_Disable_Selected": 0x3D,
-    "Auto_Indicator_Turn_off_Feature_Enable_Selected": 0x3E,
-    "Auto_Indicator_Turn_off_Feature_Disable_Selected": 0x3F,
-    "Motor_Cutoff_Delay_Selected_Enable_Selected": 0x40,
-    "Motor_Cutoff_Delay_Selected_Disable_Selected": 0x41,
-    "Hill_Hold_Request_Enable_Selected": 0x42,
-    "Hill_Hold_Request_Disable_Selected": 0x43,
-    "VACATION_MODE_ON": 0x44,
-    "VACATION_MODE_OFF": 0x45,
-    "NEED_HELP": 0x46,
-    "I_AM_SAFE": 0x47,
-    "DELETE_PROFILE": 0x48,
-    "USER_CALIBRATION_REQUEST": 0x49,
-    "Hazard_Light_Turn_ON": 0x4A,
-    "Hazard_Light_Turn_OFF": 0x4B,
-    "HMI_Alarm_ignore_True": 0x4C,
-    "Tow_Theft_Low_Sensitivity": 0x4D,
-    "Tow_Theft_High_Sensitivity": 0x4E,
-    "HMI_Alarm_ignore_False": 0x4F,
-    "Exit_Diagnostic_Mode": 0x50,
-    "Version_Mismatched": 0x51,
-    "Smart_Head_Light_SMART_LIGHT_EN_Deselected": 0x52,
-    "Ride_Now": 0x53,
-    "Lock_Now": 0x54,
-    "TMH_Lights_Enable": 0x55,
-    "TMH_Lights_Disabled": 0x56,
-    "Alarm_unlock_Now": 0x57,
-    "Drive_acess_revoked_enable": 0x58,
-    "Drive_acess_revoked_disable": 0x59,
-    "SIDE_STAND_DISABLE": 0x5A,
-    "SIDE_STAND_ENABLE": 0x5B,
-    "Brake_Switch_Fault_Deactivate": 0x5C,
-    "Brake_Switch_Fault_Activate": 0x5D,
-    "AI_Ind_OFF": 0x5E,
-    "Brk_Snsr_Fail_detect_AI": 0x5F,
-    "Brk_Snsr_Fail_clear_AI": 0x60,
-    "OTA_MCU_Reset": 0x61,
-    "HMI_Wakeup_pass": 0x62,
+# Raw enum values are sourced from the decompiled HMI server APKs. See
+# hmi_command_enums.json for APK versions and source provenance.
+_HMI_ENUM_FILE = Path(__file__).with_name("hmi_command_enums.json")
+_HMI_ENUM_DATA = json.loads(_HMI_ENUM_FILE.read_text())
+HMI_COMMANDS_BY_PROFILE: dict[str, dict[str, int]] = {
+    profile: {entry["name"]: entry["value"] for entry in data["commands"]}
+    for profile, data in _HMI_ENUM_DATA["entries"].items()
 }
 
+# Keep the most complete Gen 1 map as the compatibility alias used by the CLI.
+COMMAND_FROM_HMI: dict[str, int] = HMI_COMMANDS_BY_PROFILE["gen1-moveos5"]
 VALUE_TO_NAME: dict[int, str] = {v: k for k, v in COMMAND_FROM_HMI.items()}
 
-BLOCKED_COMMANDS: dict[int, str] = {
-    0x0E: "Scooter_Reboot",
-    0x0F: "OTA_Installation_Started",
-    0x10: "OTA_Installation_in_Progress",
-    0x11: "OTA_Installation_Complete",
-    0x12: "MCU_Reboot",
-    0x13: "HU_Reboot",
-    0x48: "DELETE_PROFILE",
-    0x61: "OTA_MCU_Reset",
+HMI_PROFILE_INFO = {
+    "gen1-moveos4": {"generation": 1, "label": "Gen 1 · MoveOS 4", "version": "4.6.14"},
+    "gen1-moveos5": {"generation": 1, "label": "Gen 1 · MoveOS 5", "version": "5.0.2"},
+    "gen2-moveos5": {"generation": 2, "label": "Gen 2 · MoveOS 5", "version": "5.0.4"},
+    "gen3-moveos5": {"generation": 3, "label": "Gen 3 · MoveOS 5", "version": "7.1.30"},
 }
+
+
+def hmi_profile_for_version(sw_version: str | None, aosp_version: str | None = None) -> str | None:
+    """Match reported scooter versions to an inspected HMI enum profile.
+
+    AOSP/MoveOS version is checked first when available; GetSwVersion reports
+    a separate base-software string on some scooters.
+    """
+    aosp = (aosp_version or "").lower()
+    sw = (sw_version or "").lower()
+    if "4.66.0.4" in aosp:
+        return "gen1-moveos4"
+    if "7.1.30" in sw or "7.1.30" in aosp:
+        return "gen3-moveos5"
+    if "5.0.4" in sw:
+        return "gen2-moveos5"
+    if "5.0.2" in sw:
+        return "gen1-moveos5"
+    if "4.0.4" in sw or "4.6.14" in sw:
+        return "gen1-moveos4"
+    return None
+
+# These can reboot/update the vehicle or alter safety-critical brake behavior.
+BLOCKED_COMMAND_NAMES = {
+    "Scooter_Reboot", "OTA_Installation_Started", "OTA_Installation_in_Progress",
+    "OTA_Installation_Complete", "MCU_Reboot", "HU_Reboot", "DELETE_PROFILE",
+    "OTA_MCU_Reset", "Brake_Switch_Fault_Deactivate", "Brake_Switch_Fault_Activate",
+    "Brk_Snsr_Fail_detect_AI", "Brk_Snsr_Fail_clear_AI", "USER_CALIBRATION_REQUEST",
+    "HILL_HOLD_CALIBRATION_REQ", "SIDE_STAND_DISABLE",
+}
+BLOCKED_COMMANDS: dict[int, str] = {
+    COMMAND_FROM_HMI[name]: name
+    for name in BLOCKED_COMMAND_NAMES
+    if name in COMMAND_FROM_HMI
+}
+
+# These enum values are protocol markers, not rider actions.
+NON_ACTION_COMMAND_NAMES = {"No_Command", "Auto_Head_Light_Reserved", "Version_Mismatched"}
+
 
 
 # ---------------------------------------------------------------------------
@@ -235,6 +182,44 @@ COMMANDS: list[CommandDef] = [
     CommandDef("passcode-ack", 0x14, "Passcode ACK", "misc"),
 ]
 
+
+# Fill in every actionable, non-blocked command from the HMI enum. Existing
+# definitions retain their familiar slugs and labels; newly surfaced enum
+# entries get a stable slug and a readable label.
+_existing_bytes = {command.byte for command in COMMANDS}
+
+def _command_category(name: str) -> str:
+    lower = name.lower()
+    if "indicator" in lower:
+        return "indicators"
+    if "alarm" in lower:
+        return "alarm"
+    if "regen" in lower:
+        return "regen"
+    if any(token in lower for token in ("beam", "light", "drl", "head_light")):
+        return "smart-lights" if "smart" in lower or "auto" in lower else "lights"
+    if any(token in lower for token in ("lock", "unlock", "passcode", "cta")):
+        return "lock-unlock"
+    if any(token in lower for token in ("mode", "drive", "ride", "boost")):
+        return "drive"
+    if any(token in lower for token in (
+        "fault", "brk", "brake", "hill", "safety", "tow", "proximity",
+        "sos", "help", "safe", "calibration",
+    )):
+        return "safety"
+    return "misc"
+
+for _name, _byte in COMMAND_FROM_HMI.items():
+    if _byte in _existing_bytes or _name in BLOCKED_COMMAND_NAMES or _name in NON_ACTION_COMMAND_NAMES:
+        continue
+    _slug = re.sub(r"[^a-z0-9]+", "-", _name.lower()).strip("-")
+    _label = _name.replace("_", " ").title()
+    for _abbr in ("Ai", "Drl", "Hmi", "Cta", "Sos", "Brk", "Bd"):
+        _label = _label.replace(_abbr, _abbr.upper())
+    COMMANDS.append(CommandDef(_slug, _byte, _label, _command_category(_name), confirm=True))
+    _existing_bytes.add(_byte)
+
+
 COMMAND_BY_SLUG: dict[str, CommandDef] = {c.slug: c for c in COMMANDS}
 
 CATEGORY_LABELS: dict[str, str] = {
@@ -261,6 +246,18 @@ def build_command_cansend(command_byte: int) -> str:
     """Build the cansend command string for a CommandFromHMI byte."""
     data_hex = f"{command_byte:02X}" + "00" * 7
     return f"cansend {CAN_INTERFACE} {COMMAND_CAN_ID:03X}#{data_hex}"
+
+
+def commands_for_profile(profile: str | None) -> list[CommandDef]:
+    """Return safe UI actions present in the connected scooter's HMI enum."""
+    enum = HMI_COMMANDS_BY_PROFILE.get(profile or "", {})
+    if not enum:
+        return []
+    return [
+        cmd for cmd in COMMANDS
+        if cmd.byte not in BLOCKED_COMMANDS
+        and enum.get(VALUE_TO_NAME.get(cmd.byte, "")) == cmd.byte
+    ]
 
 
 def validate_command(slug: str) -> CommandDef:

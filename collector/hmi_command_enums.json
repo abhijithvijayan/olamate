@@ -1,0 +1,1710 @@
+{
+  "source": "CommandFromHMI enum from the decompiled com.android.hmiserverapp HMI server APKs",
+  "entries": {
+    "gen1-moveos4": {
+      "generation": 1,
+      "moveos_version": "4.6.14",
+      "apk": "com.android.hmiserverapp",
+      "commands": [
+        {
+          "name": "No_Command",
+          "value": 0
+        },
+        {
+          "name": "Lock_with_Steering",
+          "value": 1
+        },
+        {
+          "name": "Lock_without_Steering",
+          "value": 2
+        },
+        {
+          "name": "Seat_Unlock_Cmd",
+          "value": 3
+        },
+        {
+          "name": "Reverse_mode_activated",
+          "value": 4
+        },
+        {
+          "name": "Headlight_Turn_ON_Request",
+          "value": 5
+        },
+        {
+          "name": "ECO_Mode_Rejected_by_User",
+          "value": 6
+        },
+        {
+          "name": "ECO_Mode_Accepted_by_User",
+          "value": 7
+        },
+        {
+          "name": "Vehicle_Shutdown_is_Rejected_by_User",
+          "value": 8
+        },
+        {
+          "name": "ALARM_Turn_Off_Request",
+          "value": 9
+        },
+        {
+          "name": "Headlight_Turn_OFF_Request",
+          "value": 10
+        },
+        {
+          "name": "Accepted_Get_Home_Request",
+          "value": 11
+        },
+        {
+          "name": "Rejected_Get_Home_Request",
+          "value": 12
+        },
+        {
+          "name": "Stop_Charge",
+          "value": 13
+        },
+        {
+          "name": "Scooter_Reboot",
+          "value": 14
+        },
+        {
+          "name": "OTA_Installation_Started",
+          "value": 15
+        },
+        {
+          "name": "OTA_Installation_in_Progress",
+          "value": 16
+        },
+        {
+          "name": "OTA_Installation_Complete",
+          "value": 17
+        },
+        {
+          "name": "MCU_Reboot",
+          "value": 18
+        },
+        {
+          "name": "HU_Reboot",
+          "value": 19
+        },
+        {
+          "name": "Passcode_ACK",
+          "value": 20
+        },
+        {
+          "name": "TripoMeter_Reset_Successfull",
+          "value": 21
+        },
+        {
+          "name": "CTA_LOCK",
+          "value": 22
+        },
+        {
+          "name": "CTA_UNLOCK",
+          "value": 23
+        },
+        {
+          "name": "CTA_IGNORE",
+          "value": 24
+        },
+        {
+          "name": "PASSCODE_AUTH",
+          "value": 25
+        },
+        {
+          "name": "High_Beam_ON",
+          "value": 26
+        },
+        {
+          "name": "High_Beam_OFF",
+          "value": 27
+        },
+        {
+          "name": "Low_Beam_ON",
+          "value": 28
+        },
+        {
+          "name": "Low_Beam_OFF",
+          "value": 29
+        },
+        {
+          "name": "Rear_Light_ON",
+          "value": 30
+        },
+        {
+          "name": "Rear_Light_OFF",
+          "value": 31
+        },
+        {
+          "name": "Left_Indicator_ON",
+          "value": 32
+        },
+        {
+          "name": "Left_Indicator_OFF",
+          "value": 33
+        },
+        {
+          "name": "Right_Indicator_ON",
+          "value": 34
+        },
+        {
+          "name": "Right_Indicator_OFF",
+          "value": 35
+        },
+        {
+          "name": "Front_DRL_ON",
+          "value": 36
+        },
+        {
+          "name": "Front_DRL_OFF",
+          "value": 37
+        },
+        {
+          "name": "AUTO_HEADLIGHT_SUNRISE_EN",
+          "value": 38
+        },
+        {
+          "name": "Auto_HEAD_LIGHT_SUNSET_EN",
+          "value": 39
+        },
+        {
+          "name": "Auto_Head_Light_Reserved",
+          "value": 40
+        },
+        {
+          "name": "Regen_Type_Default_SELECTED",
+          "value": 41
+        },
+        {
+          "name": "Regen_Type_City_Ride_En_Selected",
+          "value": 42
+        },
+        {
+          "name": "Regen_Type_Highway_Glide_En_Selected",
+          "value": 43
+        },
+        {
+          "name": "Smart_Head_Light_Default_Selected",
+          "value": 44
+        },
+        {
+          "name": "Smart_Head_Light_Low_Beam_En_Selected",
+          "value": 45
+        },
+        {
+          "name": "Smart_Head_Light_High_Beam_En_Selected",
+          "value": 46
+        },
+        {
+          "name": "Smart_Head_Light_Smart_Light_En_Selected",
+          "value": 47
+        },
+        {
+          "name": "Boost_Mode_Enable_Selected",
+          "value": 48
+        },
+        {
+          "name": "Boost_Mode_Disable_Selected",
+          "value": 49
+        },
+        {
+          "name": "Accident_Detection_Enable_Selected",
+          "value": 50
+        },
+        {
+          "name": "Accident_Detection_Disable_Selected",
+          "value": 51
+        },
+        {
+          "name": "Tow_Tamper_Detection_Enable_Selected",
+          "value": 52
+        },
+        {
+          "name": "Tow_Tamper_Detection_Disable_Selected",
+          "value": 53
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Enable_Selected",
+          "value": 54
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Disable_Selected",
+          "value": 55
+        },
+        {
+          "name": "Smart_DRL_Light_Enable_Selected",
+          "value": 56
+        },
+        {
+          "name": "Smart_DRL_Light_Disable_Selected",
+          "value": 57
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Enable_Selected",
+          "value": 58
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Disable_Selected",
+          "value": 59
+        },
+        {
+          "name": "Hazard_Light_Feature_Enable_Selected",
+          "value": 60
+        },
+        {
+          "name": "Hazard_Light_Feature_Disable_Selected",
+          "value": 61
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Enable_Selected",
+          "value": 62
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Disable_Selected",
+          "value": 63
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Enable_Selected",
+          "value": 64
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Disable_Selected",
+          "value": 65
+        },
+        {
+          "name": "Hill_Hold_Request_Enable_Selected",
+          "value": 66
+        },
+        {
+          "name": "Hill_Hold_Request_Disable_Selected",
+          "value": 67
+        },
+        {
+          "name": "VACATION_MODE_ON",
+          "value": 68
+        },
+        {
+          "name": "VACATION_MODE_OFF",
+          "value": 69
+        },
+        {
+          "name": "NEED_HELP",
+          "value": 70
+        },
+        {
+          "name": "I_AM_SAFE",
+          "value": 71
+        },
+        {
+          "name": "DELETE_PROFILE",
+          "value": 72
+        },
+        {
+          "name": "USER_CALIBRATION_REQUEST",
+          "value": 73
+        },
+        {
+          "name": "Hazard_Light_Turn_ON",
+          "value": 74
+        },
+        {
+          "name": "Hazard_Light_Turn_OFF",
+          "value": 75
+        },
+        {
+          "name": "HMI_Alarm_ignore_True",
+          "value": 76
+        },
+        {
+          "name": "Tow_Theft_Low_Sensitivity",
+          "value": 77
+        },
+        {
+          "name": "Tow_Theft_High_Sensitivity",
+          "value": 78
+        },
+        {
+          "name": "HMI_Alarm_ignore_False",
+          "value": 79
+        },
+        {
+          "name": "Exit_Diagnostic_Mode",
+          "value": 80
+        },
+        {
+          "name": "Version_Mismatched",
+          "value": 81
+        },
+        {
+          "name": "Smart_Head_Light_SMART_LIGHT_EN_Deselected",
+          "value": 82
+        },
+        {
+          "name": "Ride_Now",
+          "value": 83
+        },
+        {
+          "name": "Lock_Now",
+          "value": 84
+        },
+        {
+          "name": "TMH_Lights_Enable",
+          "value": 85
+        },
+        {
+          "name": "TMH_Lights_Disabled",
+          "value": 86
+        },
+        {
+          "name": "Alarm_unlock_Now",
+          "value": 87
+        },
+        {
+          "name": "Drive_acess_revoked_enable",
+          "value": 88
+        },
+        {
+          "name": "Drive_acess_revoked_disable",
+          "value": 89
+        },
+        {
+          "name": "SIDE_STAND_DISABLE",
+          "value": 90
+        },
+        {
+          "name": "SIDE_STAND_ENABLE",
+          "value": 91
+        },
+        {
+          "name": "Brake_Switch_Fault_Deactivate",
+          "value": 92
+        },
+        {
+          "name": "Brake_Switch_Fault_Activate",
+          "value": 93
+        },
+        {
+          "name": "AI_Ind_OFF",
+          "value": 94
+        },
+        {
+          "name": "Brk_Snsr_Fail_detect_AI",
+          "value": 95
+        },
+        {
+          "name": "Brk_Snsr_Fail_clear_AI",
+          "value": 96
+        },
+        {
+          "name": "OTA_MCU_Reset",
+          "value": 97
+        },
+        {
+          "name": "HMI_Wakeup_pass",
+          "value": 98
+        }
+      ],
+      "source_file": "gen1-moveos4/com.android.hmiserverapp-4.6.14/apktool/smali/com/olaelectric/vehicleinterface/CommandFromHMI.smali"
+    },
+    "gen1-moveos5": {
+      "generation": 1,
+      "moveos_version": "5.0.2",
+      "apk": "com.android.hmiserverapp",
+      "commands": [
+        {
+          "name": "No_Command",
+          "value": 0
+        },
+        {
+          "name": "Lock_with_Steering",
+          "value": 1
+        },
+        {
+          "name": "Lock_without_Steering",
+          "value": 2
+        },
+        {
+          "name": "Seat_Unlock_Cmd",
+          "value": 3
+        },
+        {
+          "name": "Reverse_mode_activated",
+          "value": 4
+        },
+        {
+          "name": "Headlight_Turn_ON_Request",
+          "value": 5
+        },
+        {
+          "name": "ECO_Mode_Rejected_by_User",
+          "value": 6
+        },
+        {
+          "name": "ECO_Mode_Accepted_by_User",
+          "value": 7
+        },
+        {
+          "name": "Vehicle_Shutdown_is_Rejected_by_User",
+          "value": 8
+        },
+        {
+          "name": "ALARM_Turn_Off_Request",
+          "value": 9
+        },
+        {
+          "name": "Headlight_Turn_OFF_Request",
+          "value": 10
+        },
+        {
+          "name": "Accepted_Get_Home_Request",
+          "value": 11
+        },
+        {
+          "name": "Rejected_Get_Home_Request",
+          "value": 12
+        },
+        {
+          "name": "Stop_Charge",
+          "value": 13
+        },
+        {
+          "name": "Scooter_Reboot",
+          "value": 14
+        },
+        {
+          "name": "OTA_Installation_Started",
+          "value": 15
+        },
+        {
+          "name": "OTA_Installation_in_Progress",
+          "value": 16
+        },
+        {
+          "name": "OTA_Installation_Complete",
+          "value": 17
+        },
+        {
+          "name": "MCU_Reboot",
+          "value": 18
+        },
+        {
+          "name": "HU_Reboot",
+          "value": 19
+        },
+        {
+          "name": "Passcode_ACK",
+          "value": 20
+        },
+        {
+          "name": "TripoMeter_Reset_Successfull",
+          "value": 21
+        },
+        {
+          "name": "CTA_LOCK",
+          "value": 22
+        },
+        {
+          "name": "CTA_UNLOCK",
+          "value": 23
+        },
+        {
+          "name": "CTA_IGNORE",
+          "value": 24
+        },
+        {
+          "name": "PASSCODE_AUTH",
+          "value": 25
+        },
+        {
+          "name": "High_Beam_ON",
+          "value": 26
+        },
+        {
+          "name": "High_Beam_OFF",
+          "value": 27
+        },
+        {
+          "name": "Low_Beam_ON",
+          "value": 28
+        },
+        {
+          "name": "Low_Beam_OFF",
+          "value": 29
+        },
+        {
+          "name": "Rear_Light_ON",
+          "value": 30
+        },
+        {
+          "name": "Rear_Light_OFF",
+          "value": 31
+        },
+        {
+          "name": "Left_Indicator_ON",
+          "value": 32
+        },
+        {
+          "name": "Left_Indicator_OFF",
+          "value": 33
+        },
+        {
+          "name": "Right_Indicator_ON",
+          "value": 34
+        },
+        {
+          "name": "Right_Indicator_OFF",
+          "value": 35
+        },
+        {
+          "name": "Front_DRL_ON",
+          "value": 36
+        },
+        {
+          "name": "Front_DRL_OFF",
+          "value": 37
+        },
+        {
+          "name": "AUTO_HEADLIGHT_SUNRISE_EN",
+          "value": 38
+        },
+        {
+          "name": "Auto_HEAD_LIGHT_SUNSET_EN",
+          "value": 39
+        },
+        {
+          "name": "Auto_Head_Light_Reserved",
+          "value": 40
+        },
+        {
+          "name": "Regen_Type_Default_SELECTED",
+          "value": 41
+        },
+        {
+          "name": "Regen_Type_City_Ride_En_Selected",
+          "value": 42
+        },
+        {
+          "name": "Regen_Type_Highway_Glide_En_Selected",
+          "value": 43
+        },
+        {
+          "name": "Smart_Head_Light_Default_Selected",
+          "value": 44
+        },
+        {
+          "name": "Smart_Head_Light_Low_Beam_En_Selected",
+          "value": 45
+        },
+        {
+          "name": "Smart_Head_Light_High_Beam_En_Selected",
+          "value": 46
+        },
+        {
+          "name": "Smart_Head_Light_Smart_Light_En_Selected",
+          "value": 47
+        },
+        {
+          "name": "Boost_Mode_Enable_Selected",
+          "value": 48
+        },
+        {
+          "name": "Boost_Mode_Disable_Selected",
+          "value": 49
+        },
+        {
+          "name": "Accident_Detection_Enable_Selected",
+          "value": 50
+        },
+        {
+          "name": "Accident_Detection_Disable_Selected",
+          "value": 51
+        },
+        {
+          "name": "Tow_Tamper_Detection_Enable_Selected",
+          "value": 52
+        },
+        {
+          "name": "Tow_Tamper_Detection_Disable_Selected",
+          "value": 53
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Enable_Selected",
+          "value": 54
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Disable_Selected",
+          "value": 55
+        },
+        {
+          "name": "Smart_DRL_Light_Enable_Selected",
+          "value": 56
+        },
+        {
+          "name": "Smart_DRL_Light_Disable_Selected",
+          "value": 57
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Enable_Selected",
+          "value": 58
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Disable_Selected",
+          "value": 59
+        },
+        {
+          "name": "Hazard_Light_Feature_Enable_Selected",
+          "value": 60
+        },
+        {
+          "name": "Hazard_Light_Feature_Disable_Selected",
+          "value": 61
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Enable_Selected",
+          "value": 62
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Disable_Selected",
+          "value": 63
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Enable_Selected",
+          "value": 64
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Disable_Selected",
+          "value": 65
+        },
+        {
+          "name": "Hill_Hold_Request_Enable_Selected",
+          "value": 66
+        },
+        {
+          "name": "Hill_Hold_Request_Disable_Selected",
+          "value": 67
+        },
+        {
+          "name": "VACATION_MODE_ON",
+          "value": 68
+        },
+        {
+          "name": "VACATION_MODE_OFF",
+          "value": 69
+        },
+        {
+          "name": "NEED_HELP",
+          "value": 70
+        },
+        {
+          "name": "I_AM_SAFE",
+          "value": 71
+        },
+        {
+          "name": "DELETE_PROFILE",
+          "value": 72
+        },
+        {
+          "name": "USER_CALIBRATION_REQUEST",
+          "value": 73
+        },
+        {
+          "name": "Hazard_Light_Turn_ON",
+          "value": 74
+        },
+        {
+          "name": "Hazard_Light_Turn_OFF",
+          "value": 75
+        },
+        {
+          "name": "HMI_Alarm_ignore_True",
+          "value": 76
+        },
+        {
+          "name": "Tow_Theft_Low_Sensitivity",
+          "value": 77
+        },
+        {
+          "name": "Tow_Theft_High_Sensitivity",
+          "value": 78
+        },
+        {
+          "name": "HMI_Alarm_ignore_False",
+          "value": 79
+        },
+        {
+          "name": "Exit_Diagnostic_Mode",
+          "value": 80
+        },
+        {
+          "name": "Version_Mismatched",
+          "value": 81
+        },
+        {
+          "name": "Smart_Head_Light_SMART_LIGHT_EN_Deselected",
+          "value": 82
+        },
+        {
+          "name": "Ride_Now",
+          "value": 83
+        },
+        {
+          "name": "Lock_Now",
+          "value": 84
+        },
+        {
+          "name": "TMH_Lights_Enable",
+          "value": 85
+        },
+        {
+          "name": "TMH_Lights_Disabled",
+          "value": 86
+        },
+        {
+          "name": "Alarm_unlock_Now",
+          "value": 87
+        },
+        {
+          "name": "Drive_acess_revoked_enable",
+          "value": 88
+        },
+        {
+          "name": "Drive_acess_revoked_disable",
+          "value": 89
+        },
+        {
+          "name": "SIDE_STAND_DISABLE",
+          "value": 90
+        },
+        {
+          "name": "SIDE_STAND_ENABLE",
+          "value": 91
+        },
+        {
+          "name": "Brake_Switch_Fault_Deactivate",
+          "value": 92
+        },
+        {
+          "name": "Brake_Switch_Fault_Activate",
+          "value": 93
+        },
+        {
+          "name": "AI_Ind_OFF",
+          "value": 94
+        },
+        {
+          "name": "Brk_Snsr_Fail_detect_AI",
+          "value": 95
+        },
+        {
+          "name": "Brk_Snsr_Fail_clear_AI",
+          "value": 96
+        },
+        {
+          "name": "OTA_MCU_Reset",
+          "value": 97
+        },
+        {
+          "name": "HMI_Wakeup_pass",
+          "value": 98
+        },
+        {
+          "name": "Restrict_Drive",
+          "value": 99
+        },
+        {
+          "name": "SOS_Enable",
+          "value": 100
+        },
+        {
+          "name": "SOS_Disable",
+          "value": 101
+        },
+        {
+          "name": "BD_Drv_Prk_Ack",
+          "value": 102
+        },
+        {
+          "name": "Park_Assist_Enabled",
+          "value": 103
+        },
+        {
+          "name": "Park_Assist_Disabled",
+          "value": 104
+        },
+        {
+          "name": "DIY_mode_Enable",
+          "value": 105
+        },
+        {
+          "name": "DIY_mode_Disable",
+          "value": 106
+        }
+      ],
+      "source_file": "gen1-moveos5/com.android.hmiserverapp-5.0.2/apktool/smali/com/olaelectric/vehicleinterface/CommandFromHMI.smali"
+    },
+    "gen3-moveos5": {
+      "generation": 3,
+      "moveos_version": "7.1.30",
+      "apk": "com.android.hmiserverapp",
+      "commands": [
+        {
+          "name": "No_Command",
+          "value": 0
+        },
+        {
+          "name": "Lock_with_Steering",
+          "value": 1
+        },
+        {
+          "name": "Lock_without_Steering",
+          "value": 2
+        },
+        {
+          "name": "Seat_Unlock_Cmd",
+          "value": 3
+        },
+        {
+          "name": "Reverse_mode_activated",
+          "value": 4
+        },
+        {
+          "name": "Headlight_Turn_ON_Request",
+          "value": 5
+        },
+        {
+          "name": "ECO_Mode_Rejected_by_User",
+          "value": 6
+        },
+        {
+          "name": "ECO_Mode_Accepted_by_User",
+          "value": 7
+        },
+        {
+          "name": "Vehicle_Shutdown_is_Rejected_by_User",
+          "value": 8
+        },
+        {
+          "name": "ALARM_Turn_Off_Request",
+          "value": 9
+        },
+        {
+          "name": "Headlight_Turn_OFF_Request",
+          "value": 10
+        },
+        {
+          "name": "Accepted_Get_Home_Request",
+          "value": 11
+        },
+        {
+          "name": "Rejected_Get_Home_Request",
+          "value": 12
+        },
+        {
+          "name": "Stop_Charge",
+          "value": 13
+        },
+        {
+          "name": "Scooter_Reboot",
+          "value": 14
+        },
+        {
+          "name": "OTA_Installation_Started",
+          "value": 15
+        },
+        {
+          "name": "OTA_Installation_in_Progress",
+          "value": 16
+        },
+        {
+          "name": "OTA_Installation_Complete",
+          "value": 17
+        },
+        {
+          "name": "MCU_Reboot",
+          "value": 18
+        },
+        {
+          "name": "HU_Reboot",
+          "value": 19
+        },
+        {
+          "name": "Passcode_ACK",
+          "value": 20
+        },
+        {
+          "name": "TripoMeter_Reset_Successfull",
+          "value": 21
+        },
+        {
+          "name": "CTA_LOCK",
+          "value": 22
+        },
+        {
+          "name": "CTA_UNLOCK",
+          "value": 23
+        },
+        {
+          "name": "CTA_IGNORE",
+          "value": 24
+        },
+        {
+          "name": "PASSCODE_AUTH",
+          "value": 25
+        },
+        {
+          "name": "High_Beam_ON",
+          "value": 26
+        },
+        {
+          "name": "High_Beam_OFF",
+          "value": 27
+        },
+        {
+          "name": "Low_Beam_ON",
+          "value": 28
+        },
+        {
+          "name": "Low_Beam_OFF",
+          "value": 29
+        },
+        {
+          "name": "Rear_Light_ON",
+          "value": 30
+        },
+        {
+          "name": "Rear_Light_OFF",
+          "value": 31
+        },
+        {
+          "name": "Left_Indicator_ON",
+          "value": 32
+        },
+        {
+          "name": "Left_Indicator_OFF",
+          "value": 33
+        },
+        {
+          "name": "Right_Indicator_ON",
+          "value": 34
+        },
+        {
+          "name": "Right_Indicator_OFF",
+          "value": 35
+        },
+        {
+          "name": "Front_DRL_ON",
+          "value": 36
+        },
+        {
+          "name": "Front_DRL_OFF",
+          "value": 37
+        },
+        {
+          "name": "AUTO_HEADLIGHT_SUNRISE_EN",
+          "value": 38
+        },
+        {
+          "name": "Auto_HEAD_LIGHT_SUNSET_EN",
+          "value": 39
+        },
+        {
+          "name": "Auto_Head_Light_Reserved",
+          "value": 40
+        },
+        {
+          "name": "Regen_Type_Default_SELECTED",
+          "value": 41
+        },
+        {
+          "name": "Regen_Type_City_Ride_En_Selected",
+          "value": 42
+        },
+        {
+          "name": "Regen_Type_Highway_Glide_En_Selected",
+          "value": 43
+        },
+        {
+          "name": "Smart_Head_Light_Default_Selected",
+          "value": 44
+        },
+        {
+          "name": "Smart_Head_Light_Low_Beam_En_Selected",
+          "value": 45
+        },
+        {
+          "name": "Smart_Head_Light_High_Beam_En_Selected",
+          "value": 46
+        },
+        {
+          "name": "Smart_Head_Light_Smart_Light_En_Selected",
+          "value": 47
+        },
+        {
+          "name": "Boost_Mode_Enable_Selected",
+          "value": 48
+        },
+        {
+          "name": "Boost_Mode_Disable_Selected",
+          "value": 49
+        },
+        {
+          "name": "Accident_Detection_Enable_Selected",
+          "value": 50
+        },
+        {
+          "name": "Accident_Detection_Disable_Selected",
+          "value": 51
+        },
+        {
+          "name": "Tow_Tamper_Detection_Enable_Selected",
+          "value": 52
+        },
+        {
+          "name": "Tow_Tamper_Detection_Disable_Selected",
+          "value": 53
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Enable_Selected",
+          "value": 54
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Disable_Selected",
+          "value": 55
+        },
+        {
+          "name": "Smart_DRL_Light_Enable_Selected",
+          "value": 56
+        },
+        {
+          "name": "Smart_DRL_Light_Disable_Selected",
+          "value": 57
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Enable_Selected",
+          "value": 58
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Disable_Selected",
+          "value": 59
+        },
+        {
+          "name": "Hazard_Light_Feature_Enable_Selected",
+          "value": 60
+        },
+        {
+          "name": "Hazard_Light_Feature_Disable_Selected",
+          "value": 61
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Enable_Selected",
+          "value": 62
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Disable_Selected",
+          "value": 63
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Enable_Selected",
+          "value": 64
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Disable_Selected",
+          "value": 65
+        },
+        {
+          "name": "Hill_Hold_Request_Enable_Selected",
+          "value": 66
+        },
+        {
+          "name": "Hill_Hold_Request_Disable_Selected",
+          "value": 67
+        },
+        {
+          "name": "VACATION_MODE_ON",
+          "value": 68
+        },
+        {
+          "name": "VACATION_MODE_OFF",
+          "value": 69
+        },
+        {
+          "name": "NEED_HELP",
+          "value": 70
+        },
+        {
+          "name": "I_AM_SAFE",
+          "value": 71
+        },
+        {
+          "name": "DELETE_PROFILE",
+          "value": 72
+        },
+        {
+          "name": "USER_CALIBRATION_REQUEST",
+          "value": 73
+        },
+        {
+          "name": "Hazard_Light_Turn_ON",
+          "value": 74
+        },
+        {
+          "name": "Hazard_Light_Turn_OFF",
+          "value": 75
+        },
+        {
+          "name": "HMI_Alarm_ignore_True",
+          "value": 76
+        },
+        {
+          "name": "Tow_Theft_Low_Sensitivity",
+          "value": 77
+        },
+        {
+          "name": "Tow_Theft_High_Sensitivity",
+          "value": 78
+        },
+        {
+          "name": "HMI_Alarm_ignore_False",
+          "value": 79
+        },
+        {
+          "name": "Exit_Diagnostic_Mode",
+          "value": 80
+        },
+        {
+          "name": "Version_Mismatched",
+          "value": 81
+        },
+        {
+          "name": "Smart_Head_Light_SMART_LIGHT_EN_Deselected",
+          "value": 82
+        },
+        {
+          "name": "Ride_Now",
+          "value": 83
+        },
+        {
+          "name": "Lock_Now",
+          "value": 84
+        },
+        {
+          "name": "TMH_Lights_Enable",
+          "value": 85
+        },
+        {
+          "name": "TMH_Lights_Disabled",
+          "value": 86
+        },
+        {
+          "name": "Alarm_unlock_Now",
+          "value": 87
+        },
+        {
+          "name": "Drive_acess_revoked_enable",
+          "value": 88
+        },
+        {
+          "name": "Drive_acess_revoked_disable",
+          "value": 89
+        },
+        {
+          "name": "SIDE_STAND_DISABLE",
+          "value": 90
+        },
+        {
+          "name": "SIDE_STAND_ENABLE",
+          "value": 91
+        },
+        {
+          "name": "Brake_Switch_Fault_Deactivate",
+          "value": 92
+        },
+        {
+          "name": "Brake_Switch_Fault_Activate",
+          "value": 93
+        },
+        {
+          "name": "AI_Ind_OFF",
+          "value": 94
+        },
+        {
+          "name": "Brk_Snsr_Fail_detect_AI",
+          "value": 95
+        },
+        {
+          "name": "Brk_Snsr_Fail_clear_AI",
+          "value": 96
+        },
+        {
+          "name": "OTA_MCU_Reset",
+          "value": 97
+        },
+        {
+          "name": "HMI_Wakeup_pass",
+          "value": 98
+        },
+        {
+          "name": "Restrict_Drive",
+          "value": 99
+        },
+        {
+          "name": "SOS_Enable",
+          "value": 100
+        },
+        {
+          "name": "SOS_Disable",
+          "value": 101
+        },
+        {
+          "name": "BD_Drv_Prk_Ack",
+          "value": 102
+        },
+        {
+          "name": "Park_Assist_Enabled",
+          "value": 103
+        },
+        {
+          "name": "Park_Assist_Disabled",
+          "value": 104
+        }
+      ],
+      "source_file": "gen3-moveos5/com.android.hmiserverapp-7.1.30/apktool/smali/com/olaelectric/vehicleinterface/CommandFromHMI.smali"
+    },
+    "gen2-moveos5": {
+      "generation": 2,
+      "moveos_version": "5.0.2",
+      "apk": "com.android.hmiserverapp",
+      "commands": [
+        {
+          "name": "No_Command",
+          "value": 0
+        },
+        {
+          "name": "Lock_with_Steering",
+          "value": 1
+        },
+        {
+          "name": "Lock_without_Steering",
+          "value": 2
+        },
+        {
+          "name": "Seat_Unlock_Cmd",
+          "value": 3
+        },
+        {
+          "name": "Reverse_mode_activated",
+          "value": 4
+        },
+        {
+          "name": "Headlight_Turn_ON_Request",
+          "value": 5
+        },
+        {
+          "name": "ECO_Mode_Rejected_by_User",
+          "value": 6
+        },
+        {
+          "name": "ECO_Mode_Accepted_by_User",
+          "value": 7
+        },
+        {
+          "name": "Vehicle_Shutdown_is_Rejected_by_User",
+          "value": 8
+        },
+        {
+          "name": "ALARM_Turn_Off_Request",
+          "value": 9
+        },
+        {
+          "name": "Headlight_Turn_OFF_Request",
+          "value": 10
+        },
+        {
+          "name": "Accepted_Get_Home_Request",
+          "value": 11
+        },
+        {
+          "name": "Rejected_Get_Home_Request",
+          "value": 12
+        },
+        {
+          "name": "Stop_Charge",
+          "value": 13
+        },
+        {
+          "name": "Scooter_Reboot",
+          "value": 14
+        },
+        {
+          "name": "OTA_Installation_Started",
+          "value": 15
+        },
+        {
+          "name": "OTA_Installation_in_Progress",
+          "value": 16
+        },
+        {
+          "name": "OTA_Installation_Complete",
+          "value": 17
+        },
+        {
+          "name": "MCU_Reboot",
+          "value": 18
+        },
+        {
+          "name": "HU_Reboot",
+          "value": 19
+        },
+        {
+          "name": "Passcode_ACK",
+          "value": 20
+        },
+        {
+          "name": "TripoMeter_Reset_Successfull",
+          "value": 21
+        },
+        {
+          "name": "CTA_LOCK",
+          "value": 22
+        },
+        {
+          "name": "CTA_UNLOCK",
+          "value": 23
+        },
+        {
+          "name": "CTA_IGNORE",
+          "value": 24
+        },
+        {
+          "name": "PASSCODE_AUTH",
+          "value": 25
+        },
+        {
+          "name": "High_Beam_ON",
+          "value": 26
+        },
+        {
+          "name": "High_Beam_OFF",
+          "value": 27
+        },
+        {
+          "name": "Low_Beam_ON",
+          "value": 28
+        },
+        {
+          "name": "Low_Beam_OFF",
+          "value": 29
+        },
+        {
+          "name": "Rear_Light_ON",
+          "value": 30
+        },
+        {
+          "name": "Rear_Light_OFF",
+          "value": 31
+        },
+        {
+          "name": "Left_Indicator_ON",
+          "value": 32
+        },
+        {
+          "name": "Left_Indicator_OFF",
+          "value": 33
+        },
+        {
+          "name": "Right_Indicator_ON",
+          "value": 34
+        },
+        {
+          "name": "Right_Indicator_OFF",
+          "value": 35
+        },
+        {
+          "name": "Front_DRL_ON",
+          "value": 36
+        },
+        {
+          "name": "Front_DRL_OFF",
+          "value": 37
+        },
+        {
+          "name": "AUTO_HEADLIGHT_SUNRISE_EN",
+          "value": 38
+        },
+        {
+          "name": "Auto_HEAD_LIGHT_SUNSET_EN",
+          "value": 39
+        },
+        {
+          "name": "Auto_Head_Light_Reserved",
+          "value": 40
+        },
+        {
+          "name": "Regen_Type_Default_SELECTED",
+          "value": 41
+        },
+        {
+          "name": "Regen_Type_City_Ride_En_Selected",
+          "value": 42
+        },
+        {
+          "name": "Regen_Type_Highway_Glide_En_Selected",
+          "value": 43
+        },
+        {
+          "name": "Smart_Head_Light_Default_Selected",
+          "value": 44
+        },
+        {
+          "name": "Smart_Head_Light_Low_Beam_En_Selected",
+          "value": 45
+        },
+        {
+          "name": "Smart_Head_Light_High_Beam_En_Selected",
+          "value": 46
+        },
+        {
+          "name": "Smart_Head_Light_Smart_Light_En_Selected",
+          "value": 47
+        },
+        {
+          "name": "Boost_Mode_Enable_Selected",
+          "value": 48
+        },
+        {
+          "name": "Boost_Mode_Disable_Selected",
+          "value": 49
+        },
+        {
+          "name": "Accident_Detection_Enable_Selected",
+          "value": 50
+        },
+        {
+          "name": "Accident_Detection_Disable_Selected",
+          "value": 51
+        },
+        {
+          "name": "Tow_Tamper_Detection_Enable_Selected",
+          "value": 52
+        },
+        {
+          "name": "Tow_Tamper_Detection_Disable_Selected",
+          "value": 53
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Enable_Selected",
+          "value": 54
+        },
+        {
+          "name": "Proximity_Lock_Unlock_Disable_Selected",
+          "value": 55
+        },
+        {
+          "name": "Smart_DRL_Light_Enable_Selected",
+          "value": 56
+        },
+        {
+          "name": "Smart_DRL_Light_Disable_Selected",
+          "value": 57
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Enable_Selected",
+          "value": 58
+        },
+        {
+          "name": "Auto_Head_Light_Handling_Disable_Selected",
+          "value": 59
+        },
+        {
+          "name": "Hazard_Light_Feature_Enable_Selected",
+          "value": 60
+        },
+        {
+          "name": "Hazard_Light_Feature_Disable_Selected",
+          "value": 61
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Enable_Selected",
+          "value": 62
+        },
+        {
+          "name": "Auto_Indicator_Turn_off_Feature_Disable_Selected",
+          "value": 63
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Enable_Selected",
+          "value": 64
+        },
+        {
+          "name": "Motor_Cutoff_Delay_Selected_Disable_Selected",
+          "value": 65
+        },
+        {
+          "name": "Hill_Hold_Request_Enable_Selected",
+          "value": 66
+        },
+        {
+          "name": "Hill_Hold_Request_Disable_Selected",
+          "value": 67
+        },
+        {
+          "name": "VACATION_MODE_ON",
+          "value": 68
+        },
+        {
+          "name": "VACATION_MODE_OFF",
+          "value": 69
+        },
+        {
+          "name": "NEED_HELP",
+          "value": 70
+        },
+        {
+          "name": "I_AM_SAFE",
+          "value": 71
+        },
+        {
+          "name": "DELETE_PROFILE",
+          "value": 72
+        },
+        {
+          "name": "USER_CALIBRATION_REQUEST",
+          "value": 73
+        },
+        {
+          "name": "Hazard_Light_Turn_ON",
+          "value": 74
+        },
+        {
+          "name": "Hazard_Light_Turn_OFF",
+          "value": 75
+        },
+        {
+          "name": "HMI_Alarm_ignore_True",
+          "value": 76
+        },
+        {
+          "name": "Tow_Theft_Low_Sensitivity",
+          "value": 77
+        },
+        {
+          "name": "Tow_Theft_High_Sensitivity",
+          "value": 78
+        },
+        {
+          "name": "HMI_Alarm_ignore_False",
+          "value": 79
+        },
+        {
+          "name": "Exit_Diagnostic_Mode",
+          "value": 80
+        },
+        {
+          "name": "Version_Mismatched",
+          "value": 81
+        },
+        {
+          "name": "Smart_Head_Light_SMART_LIGHT_EN_Deselected",
+          "value": 82
+        },
+        {
+          "name": "Ride_Now",
+          "value": 83
+        },
+        {
+          "name": "Lock_Now",
+          "value": 84
+        },
+        {
+          "name": "TMH_Lights_Enable",
+          "value": 85
+        },
+        {
+          "name": "TMH_Lights_Disabled",
+          "value": 86
+        },
+        {
+          "name": "Alarm_unlock_Now",
+          "value": 87
+        },
+        {
+          "name": "Drive_acess_revoked_enable",
+          "value": 88
+        },
+        {
+          "name": "Drive_acess_revoked_disable",
+          "value": 89
+        },
+        {
+          "name": "SIDE_STAND_DISABLE",
+          "value": 90
+        },
+        {
+          "name": "SIDE_STAND_ENABLE",
+          "value": 91
+        },
+        {
+          "name": "Brake_Switch_Fault_Deactivate",
+          "value": 92
+        },
+        {
+          "name": "Brake_Switch_Fault_Activate",
+          "value": 93
+        },
+        {
+          "name": "AI_Ind_OFF",
+          "value": 94
+        },
+        {
+          "name": "Brk_Snsr_Fail_detect_AI",
+          "value": 95
+        },
+        {
+          "name": "Brk_Snsr_Fail_clear_AI",
+          "value": 96
+        },
+        {
+          "name": "OTA_MCU_Reset",
+          "value": 97
+        },
+        {
+          "name": "HMI_Wakeup_pass",
+          "value": 98
+        },
+        {
+          "name": "Restrict_Drive",
+          "value": 99
+        },
+        {
+          "name": "SOS_Enable",
+          "value": 100
+        },
+        {
+          "name": "SOS_Disable",
+          "value": 101
+        },
+        {
+          "name": "BD_Drv_Prk_Ack",
+          "value": 102
+        },
+        {
+          "name": "Park_Assist_Enabled",
+          "value": 103
+        },
+        {
+          "name": "Park_Assist_Disabled",
+          "value": 104
+        },
+        {
+          "name": "DIY_mode_Enable",
+          "value": 105
+        },
+        {
+          "name": "DIY_mode_Disable",
+          "value": 106
+        }
+      ],
+      "source_note": "Extracted from the Gen 2 HHMIS APK (package com.android.hmiserverapp, version 5.0.4); verified all 107 enum name/value pairs.",
+      "source_file": "Downloads/gen2_apks.zip!/HHMIS/HHMIS.apk!/smali/com/olaelectric/vehicleinterface/CommandFromHMI.smali"
+    }
+  }
+}

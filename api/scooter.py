@@ -37,14 +37,21 @@ from collector.uds import (
 from collector.commands import (
     COMMAND_BY_SLUG,
     BLOCKED_COMMANDS,
-    COMMANDS,
     CATEGORY_LABELS,
+    HMI_PROFILE_INFO,
+    commands_for_profile,
+    hmi_profile_for_version,
     UNLOCK_REPEAT,
     UNLOCK_INTERVAL_MS,
     build_command_cansend,
 )
 
 SCOOTER_IP = os.environ.get("SCOOTER_IP", "")
+
+
+def configure_scooter_ip(ip: str) -> None:
+    global SCOOTER_IP
+    SCOOTER_IP = ip.strip()
 GRPC_PORT = os.environ.get("GRPC_PORT", "50005")
 GRPC_TIMEOUT = 5.0
 
@@ -74,13 +81,29 @@ def _make_channel():
 
 def _sync_check_connection() -> dict:
     if not SCOOTER_IP:
-        return {"connected": False, "address": None, "error": "SCOOTER_IP not set"}
+        return {"connected": False, "address": None, "sw_version": None,
+                "generation": None, "hmi_profile": None, "error": "Scooter IP not configured"}
     try:
         channel = _make_channel()
         stub = wifican_pb2_grpc.WifiCanRpcStub(channel)
         resp = stub.GetSwVersion(Empty(), timeout=GRPC_TIMEOUT)
         channel.close()
-        return {"connected": True, "address": _addr()}
+        sw_version = resp.status_msg or None
+        try:
+            aosp_version = stub.GetAospVersion(Empty(), timeout=GRPC_TIMEOUT).status_msg or None
+        except grpc.RpcError:
+            aosp_version = None
+        profile = hmi_profile_for_version(sw_version, aosp_version)
+        profile_info = HMI_PROFILE_INFO.get(profile or "", {})
+        return {
+            "connected": True,
+            "address": _addr(),
+            "sw_version": sw_version,
+            "aosp_version": aosp_version,
+            "generation": profile_info.get("generation"),
+            "hmi_profile": profile,
+            "hmi_profile_label": profile_info.get("label"),
+        }
     except grpc.RpcError as e:
         return {"connected": False, "address": _addr(),
                 "error": f"{e.code().name}: {e.details()}"}
@@ -104,6 +127,8 @@ def _sync_get_info() -> dict:
         info["aosp_version"] = resp.status_msg or None
     except grpc.RpcError:
         info["aosp_version"] = None
+    info["hmi_profile"] = hmi_profile_for_version(info["sw_version"], info["aosp_version"])
+    info["generation"] = HMI_PROFILE_INFO.get(info["hmi_profile"] or "", {}).get("generation")
 
     try:
         mode = stub.GetVehicleOperationMode(Empty(), timeout=GRPC_TIMEOUT)
@@ -169,6 +194,10 @@ def _sync_send_command(command_id: str, repeat: int | None = None,
     if cmd.byte in BLOCKED_COMMANDS:
         return {"ok": False, "error": f"Blocked: {cmd.label} (0x{cmd.byte:02X}) is dangerous"}
 
+    profile = _sync_check_connection().get("hmi_profile")
+    if cmd not in commands_for_profile(profile):
+        return {"ok": False, "error": f"{cmd.label} is not supported by the connected scooter HMI"}
+
     if command_id == "unlock":
         repeat = repeat if repeat is not None else UNLOCK_REPEAT
         interval_ms = interval_ms if interval_ms is not None else UNLOCK_INTERVAL_MS
@@ -214,20 +243,28 @@ def _sync_send_command(command_id: str, repeat: int | None = None,
     }
 
 
-def get_command_list() -> list[dict]:
+def _sync_get_command_catalog() -> dict:
+    connection = _sync_check_connection()
+    profile = connection.get("hmi_profile")
     by_cat: dict[str, list[dict]] = {}
-    for cmd in COMMANDS:
-        cat = by_cat.setdefault(cmd.category, [])
-        cat.append({
+    for cmd in commands_for_profile(profile):
+        by_cat.setdefault(cmd.category, []).append({
             "id": cmd.slug,
             "name": cmd.label,
             "hex": f"0x{cmd.byte:02X}",
-            "blocked": cmd.byte in BLOCKED_COMMANDS,
+            "blocked": False,
+            "confirm": cmd.confirm,
         })
-    return [
-        {"name": CATEGORY_LABELS.get(cat_id, cat_id), "commands": cmds}
-        for cat_id, cmds in by_cat.items()
-    ]
+    info = HMI_PROFILE_INFO.get(profile or "", {})
+    return {
+        "generation": info.get("generation"),
+        "profile": profile,
+        "profile_label": info.get("label"),
+        "commands": [
+            {"name": CATEGORY_LABELS.get(cat_id, cat_id), "commands": cmds}
+            for cat_id, cmds in by_cat.items()
+        ],
+    }
 
 
 async def check_connection() -> dict:
@@ -236,6 +273,10 @@ async def check_connection() -> dict:
 
 async def get_vehicle_info() -> dict:
     return await asyncio.to_thread(_sync_get_info)
+
+
+async def get_command_catalog() -> dict:
+    return await asyncio.to_thread(_sync_get_command_catalog)
 
 
 async def send_command(command_id: str, repeat: int | None = None,

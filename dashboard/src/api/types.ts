@@ -174,6 +174,11 @@ export interface Stats {
 export interface ScooterConnection {
   connected: boolean;
   address: string | null;
+  sw_version?: string | null;
+  aosp_version?: string | null;
+  generation?: number | null;
+  hmi_profile?: string | null;
+  hmi_profile_label?: string | null;
   error?: string;
 }
 
@@ -212,11 +217,19 @@ export interface ScooterCommand {
   name: string;
   hex: string;
   blocked: boolean;
+  confirm?: boolean;
 }
 
 export interface CommandCategory {
   name: string;
   commands: ScooterCommand[];
+}
+
+export interface ScooterCommandCatalog {
+  generation: number | null;
+  profile: string | null;
+  profile_label: string | null;
+  commands: CommandCategory[];
 }
 
 export interface CommandResult {
